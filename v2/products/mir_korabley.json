@@ -1,0 +1,1901 @@
+{
+  "schema_version": 2,
+  "product": "mir_korabley",
+  "generated_at": "2026-12-31T09:55:46Z",
+  "channels": {
+    "production": {
+      "languages": {
+        "zh_CN": {
+          "native_name": "简体中文",
+          "default_font": "SrcWagon-MainlandCN",
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitee": {
+                  "url": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N/raw/main/Localizations/latest/global.mo",
+                  "sha256": "66bd1f8039cd396fd8825340fe2a8956037d2051015e0ddcf04e7de5179c9eef",
+                  "size": 5065597
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/zh_CN/global-66bd1f8039cd.mo",
+                  "sha256": "66bd1f8039cd396fd8825340fe2a8956037d2051015e0ddcf04e7de5179c9eef",
+                  "size": 5065597
+                },
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "66bd1f8039cd396fd8825340fe2a8956037d2051015e0ddcf04e7de5179c9eef",
+                  "size": 5065597
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-LESTA-L10N/raw/main/Localizations/latest/global.mo",
+                  "sha256": "66bd1f8039cd396fd8825340fe2a8956037d2051015e0ddcf04e7de5179c9eef",
+                  "size": 5065597
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "mod_compat",
+                "game_title",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn",
+                "unbound2_kts"
+              ],
+              "artifacts": {
+                "gitee": {
+                  "url": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "0e8c976b0006f518597452ec0724e5e225f24efe8c923c4a128eb46d7c393b8c",
+                  "size": 98941
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/zh_CN/ee-0e8c976b0006.zip",
+                  "sha256": "0e8c976b0006f518597452ec0724e5e225f24efe8c923c4a128eb46d7c393b8c",
+                  "size": 98941
+                },
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "0e8c976b0006f518597452ec0724e5e225f24efe8c923c4a128eb46d7c393b8c",
+                  "size": 98941
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-LESTA-L10N/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "0e8c976b0006f518597452ec0724e5e225f24efe8c923c4a128eb46d7c393b8c",
+                  "size": 98941
+                }
+              }
+            }
+          ]
+        },
+        "zh_TW": {
+          "native_name": "繁體中文",
+          "default_font": "SrcWagon-TWProvince",
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-l10n-cht/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "2070d58b1a761aa9844d0942cad9168b81df303e5edc786a383573df144f3d9a",
+                  "size": 4934636
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/zh_TW/global-2070d58b1a76.mo",
+                  "sha256": "2070d58b1a761aa9844d0942cad9168b81df303e5edc786a383573df144f3d9a",
+                  "size": 4934636
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-L10n-CHT/raw/main/Localizations/latest/global.mo",
+                  "sha256": "2070d58b1a761aa9844d0942cad9168b81df303e5edc786a383573df144f3d9a",
+                  "size": 4934636
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "mod_compat",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn",
+                "unbound2_kts"
+              ],
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-l10n-cht/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "db9bad853cf2118c276775a542d9785f7fc5ce505d70f494cc1ca5b01e1e12ea",
+                  "size": 81216
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/zh_TW/ee-db9bad853cf2.zip",
+                  "sha256": "db9bad853cf2118c276775a542d9785f7fc5ce505d70f494cc1ca5b01e1e12ea",
+                  "size": 81216
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-L10n-CHT/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "db9bad853cf2118c276775a542d9785f7fc5ce505d70f494cc1ca5b01e1e12ea",
+                  "size": 81216
+                }
+              }
+            }
+          ]
+        },
+        "en": {
+          "native_name": "English",
+          "default_font": null,
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-i18n/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "e5c363da366f424862c5656186fbe2d25a34436671e156a69f99a6c43048a8f8",
+                  "size": 5367351
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/en/global-e5c363da366f.mo",
+                  "sha256": "e5c363da366f424862c5656186fbe2d25a34436671e156a69f99a6c43048a8f8",
+                  "size": 5367351
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-LESTA-I18N/raw/main/Localizations/latest/global.mo",
+                  "sha256": "e5c363da366f424862c5656186fbe2d25a34436671e156a69f99a6c43048a8f8",
+                  "size": 5367351
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "mod_compat",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn"
+              ],
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-i18n/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "e69bfbd12f6fdba8988a88bae386c04cf4b8797a3a86343f621eb4a83242f9bb",
+                  "size": 72596
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/en/ee-e69bfbd12f6f.zip",
+                  "sha256": "e69bfbd12f6fdba8988a88bae386c04cf4b8797a3a86343f621eb4a83242f9bb",
+                  "size": 72596
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-LESTA-I18N/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "e69bfbd12f6fdba8988a88bae386c04cf4b8797a3a86343f621eb4a83242f9bb",
+                  "size": 72596
+                }
+              }
+            }
+          ]
+        },
+        "de": {
+          "native_name": "Deutsch",
+          "default_font": null,
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-de/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "78c1190d5317101d3263aeee41deecdda268c3ec7cbd277a6e8e3c582bc8bf2b",
+                  "size": 5799459
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/de/global-78c1190d5317.mo",
+                  "sha256": "78c1190d5317101d3263aeee41deecdda268c3ec7cbd277a6e8e3c582bc8bf2b",
+                  "size": 5799459
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-DE/raw/main/Localizations/latest/global.mo",
+                  "sha256": "78c1190d5317101d3263aeee41deecdda268c3ec7cbd277a6e8e3c582bc8bf2b",
+                  "size": 5799459
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "mod_compat",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn"
+              ],
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-de/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "84a5c2edf40256e9ddd3bc585cd77b8853d0317bf1e29a40fc5d5a61cbdab312",
+                  "size": 61332
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/de/ee-84a5c2edf402.zip",
+                  "sha256": "84a5c2edf40256e9ddd3bc585cd77b8853d0317bf1e29a40fc5d5a61cbdab312",
+                  "size": 61332
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-DE/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "84a5c2edf40256e9ddd3bc585cd77b8853d0317bf1e29a40fc5d5a61cbdab312",
+                  "size": 61332
+                }
+              }
+            }
+          ]
+        },
+        "es": {
+          "native_name": "Español",
+          "default_font": null,
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-es/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "e1f1dc5f7ea2bd1f663e1237f90d82996ab253f236bed28579eae3b113e74760",
+                  "size": 5806420
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/es/global-e1f1dc5f7ea2.mo",
+                  "sha256": "e1f1dc5f7ea2bd1f663e1237f90d82996ab253f236bed28579eae3b113e74760",
+                  "size": 5806420
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-ES/raw/main/Localizations/latest/global.mo",
+                  "sha256": "e1f1dc5f7ea2bd1f663e1237f90d82996ab253f236bed28579eae3b113e74760",
+                  "size": 5806420
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "mod_compat",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn"
+              ],
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-es/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "d93ed4f3d10ef6e31628e8a7b507abbd66bc84b4d0cfddbc0dba96a3154d57f5",
+                  "size": 73730
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/es/ee-d93ed4f3d10e.zip",
+                  "sha256": "d93ed4f3d10ef6e31628e8a7b507abbd66bc84b4d0cfddbc0dba96a3154d57f5",
+                  "size": 73730
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-ES/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "d93ed4f3d10ef6e31628e8a7b507abbd66bc84b4d0cfddbc0dba96a3154d57f5",
+                  "size": 73730
+                }
+              }
+            }
+          ]
+        },
+        "ja": {
+          "native_name": "日本語",
+          "default_font": "SrcWagon-JP",
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-ja/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "6f3ad921bf4ad790daadf3c346238a62f4b3428204cb90931418a055a4f9e9d4",
+                  "size": 5846963
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/ja/global-6f3ad921bf4a.mo",
+                  "sha256": "6f3ad921bf4ad790daadf3c346238a62f4b3428204cb90931418a055a4f9e9d4",
+                  "size": 5846963
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-JA/raw/main/Localizations/latest/global.mo",
+                  "sha256": "6f3ad921bf4ad790daadf3c346238a62f4b3428204cb90931418a055a4f9e9d4",
+                  "size": 5846963
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "mod_compat",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn"
+              ],
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-ja/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "389667432b2437f4ed9057d7276ffedfa870d4b8f905946b03831ab6831c1d74",
+                  "size": 89030
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/ja/ee-389667432b24.zip",
+                  "sha256": "389667432b2437f4ed9057d7276ffedfa870d4b8f905946b03831ab6831c1d74",
+                  "size": 89030
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-JA/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "389667432b2437f4ed9057d7276ffedfa870d4b8f905946b03831ab6831c1d74",
+                  "size": 89030
+                }
+              }
+            }
+          ]
+        },
+        "ko": {
+          "native_name": "한국어",
+          "default_font": "WarWagon-KO",
+          "required_fonts": [
+            "WarWagon-KO"
+          ],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitee": {
+                  "url": "https://gitee.com/localized-korabli/Korabli-I18n-KO/raw/main/Localizations/latest/global.mo",
+                  "sha256": "4401113fdc7a38acb564b1c7f2aa5abe7ac2b8e1153b4f6c6b51586d8f987716",
+                  "size": 5573196
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/ko/global-4401113fdc7a.mo",
+                  "sha256": "4401113fdc7a38acb564b1c7f2aa5abe7ac2b8e1153b4f6c6b51586d8f987716",
+                  "size": 5573196
+                },
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-ko/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "4401113fdc7a38acb564b1c7f2aa5abe7ac2b8e1153b4f6c6b51586d8f987716",
+                  "size": 5573196
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-KO/raw/main/Localizations/latest/global.mo",
+                  "sha256": "4401113fdc7a38acb564b1c7f2aa5abe7ac2b8e1153b4f6c6b51586d8f987716",
+                  "size": 5573196
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "26.12",
+              "sub_version": "8873943.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "mod_compat",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn"
+              ],
+              "artifacts": {
+                "gitee": {
+                  "url": "https://gitee.com/localized-korabli/Korabli-I18n-KO/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "a53ec8a34a909c1a1aa433c674ba2eec474beba2c0bbdba541f5bd05d5007e05",
+                  "size": 68954
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/ko/ee-a53ec8a34a90.zip",
+                  "sha256": "a53ec8a34a909c1a1aa433c674ba2eec474beba2c0bbdba541f5bd05d5007e05",
+                  "size": 68954
+                },
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-ko/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "a53ec8a34a909c1a1aa433c674ba2eec474beba2c0bbdba541f5bd05d5007e05",
+                  "size": 68954
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-KO/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "a53ec8a34a909c1a1aa433c674ba2eec474beba2c0bbdba541f5bd05d5007e05",
+                  "size": 68954
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "pts": {
+      "languages": {
+        "zh_CN": {
+          "native_name": "简体中文",
+          "default_font": "SrcWagon-MainlandCN",
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitee": {
+                  "url": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N-PublicTest/raw/Localizations/Localizations/latest/global.mo",
+                  "sha256": "8e8460b47824c78e9cf1fb812d402657ed9889aaa717123483f8dafc629f9223",
+                  "size": 5102040
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/zh_CN/global-8e8460b47824.mo",
+                  "sha256": "8e8460b47824c78e9cf1fb812d402657ed9889aaa717123483f8dafc629f9223",
+                  "size": 5102040
+                },
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n-publictest/-/raw/Localizations/Localizations/latest/global.mo",
+                  "sha256": "8e8460b47824c78e9cf1fb812d402657ed9889aaa717123483f8dafc629f9223",
+                  "size": 5102040
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-LESTA-L10N-PublicTest/raw/Localizations/Localizations/latest/global.mo",
+                  "sha256": "8e8460b47824c78e9cf1fb812d402657ed9889aaa717123483f8dafc629f9223",
+                  "size": 5102040
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "game_title",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn",
+                "unbound2_kts"
+              ],
+              "artifacts": {
+                "gitee": {
+                  "url": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N-PublicTest/raw/Localizations/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "0d0bc470e805f36f0282f08183442b7da8f8c1f84c7d4421fe2cd0e1995d9530",
+                  "size": 77550
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/zh_CN/ee-0d0bc470e805.zip",
+                  "sha256": "0d0bc470e805f36f0282f08183442b7da8f8c1f84c7d4421fe2cd0e1995d9530",
+                  "size": 77550
+                },
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n-publictest/-/raw/Localizations/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "0d0bc470e805f36f0282f08183442b7da8f8c1f84c7d4421fe2cd0e1995d9530",
+                  "size": 77550
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-LESTA-L10N-PublicTest/raw/Localizations/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "0d0bc470e805f36f0282f08183442b7da8f8c1f84c7d4421fe2cd0e1995d9530",
+                  "size": 77550
+                }
+              }
+            }
+          ]
+        },
+        "zh_TW": {
+          "native_name": "繁體中文",
+          "default_font": "SrcWagon-TWProvince",
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-l10n-cht-publictest/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "1e84a5e7e75001675e55e92975c8bb5a901ef4acc093666068a0457e8555d756",
+                  "size": 4973180
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/zh_TW/global-1e84a5e7e750.mo",
+                  "sha256": "1e84a5e7e75001675e55e92975c8bb5a901ef4acc093666068a0457e8555d756",
+                  "size": 4973180
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-L10n-CHT-PublicTest/raw/main/Localizations/latest/global.mo",
+                  "sha256": "1e84a5e7e75001675e55e92975c8bb5a901ef4acc093666068a0457e8555d756",
+                  "size": 4973180
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn",
+                "unbound2_kts"
+              ],
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-l10n-cht-publictest/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "6ae9c45cba215bb1ab468e50370ad5099d10112c51fa9ca34da45a947781ae03",
+                  "size": 68808
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/zh_TW/ee-6ae9c45cba21.zip",
+                  "sha256": "6ae9c45cba215bb1ab468e50370ad5099d10112c51fa9ca34da45a947781ae03",
+                  "size": 68808
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-L10n-CHT-PublicTest/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "6ae9c45cba215bb1ab468e50370ad5099d10112c51fa9ca34da45a947781ae03",
+                  "size": 68808
+                }
+              }
+            }
+          ]
+        },
+        "en": {
+          "native_name": "English",
+          "default_font": null,
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-i18n-publictest/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "5a1dfe62d82c94a5c4d4f1015a371e0528ca51b48a74adbd5731c76f0aa0d05e",
+                  "size": 5409246
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/en/global-5a1dfe62d82c.mo",
+                  "sha256": "5a1dfe62d82c94a5c4d4f1015a371e0528ca51b48a74adbd5731c76f0aa0d05e",
+                  "size": 5409246
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-LESTA-I18N-PublicTest/raw/main/Localizations/latest/global.mo",
+                  "sha256": "5a1dfe62d82c94a5c4d4f1015a371e0528ca51b48a74adbd5731c76f0aa0d05e",
+                  "size": 5409246
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn"
+              ],
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-i18n-publictest/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "8e4ee07c046a3e801ef9789c685c7f0c71ea9cd967fd14484cfcbbdf01f70948",
+                  "size": 64295
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/en/ee-8e4ee07c046a.zip",
+                  "sha256": "8e4ee07c046a3e801ef9789c685c7f0c71ea9cd967fd14484cfcbbdf01f70948",
+                  "size": 64295
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-LESTA-I18N-PublicTest/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "8e4ee07c046a3e801ef9789c685c7f0c71ea9cd967fd14484cfcbbdf01f70948",
+                  "size": 64295
+                }
+              }
+            }
+          ]
+        },
+        "de": {
+          "native_name": "Deutsch",
+          "default_font": null,
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-de-pt/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "3693c19ceb7a41ffa487779aa6e75668b087a4c9e62fe20cc62c741b845eb2c4",
+                  "size": 5845499
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/de/global-3693c19ceb7a.mo",
+                  "sha256": "3693c19ceb7a41ffa487779aa6e75668b087a4c9e62fe20cc62c741b845eb2c4",
+                  "size": 5845499
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-DE-PT/raw/main/Localizations/latest/global.mo",
+                  "sha256": "3693c19ceb7a41ffa487779aa6e75668b087a4c9e62fe20cc62c741b845eb2c4",
+                  "size": 5845499
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn"
+              ],
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-de-pt/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "0c6a7ec8fb7eead24087fc68f8811199286eba22deb27c7f61e27abbaccb25f6",
+                  "size": 45072
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/de/ee-0c6a7ec8fb7e.zip",
+                  "sha256": "0c6a7ec8fb7eead24087fc68f8811199286eba22deb27c7f61e27abbaccb25f6",
+                  "size": 45072
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-DE-PT/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "0c6a7ec8fb7eead24087fc68f8811199286eba22deb27c7f61e27abbaccb25f6",
+                  "size": 45072
+                }
+              }
+            }
+          ]
+        },
+        "es": {
+          "native_name": "Español",
+          "default_font": null,
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-es-pt/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "8bde1b90a3bc88cb11baf084e830f6267c19dbc4f5f005ea8b93564910d5d231",
+                  "size": 5851325
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/es/global-8bde1b90a3bc.mo",
+                  "sha256": "8bde1b90a3bc88cb11baf084e830f6267c19dbc4f5f005ea8b93564910d5d231",
+                  "size": 5851325
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-ES-PT/raw/main/Localizations/latest/global.mo",
+                  "sha256": "8bde1b90a3bc88cb11baf084e830f6267c19dbc4f5f005ea8b93564910d5d231",
+                  "size": 5851325
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn"
+              ],
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-es-pt/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "d1ccce69f48eb1b5e5d03cd6108be351f73c7e4f3ce6756ee9107e8cb85da00a",
+                  "size": 64320
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/es/ee-d1ccce69f48e.zip",
+                  "sha256": "d1ccce69f48eb1b5e5d03cd6108be351f73c7e4f3ce6756ee9107e8cb85da00a",
+                  "size": 64320
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-ES-PT/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "d1ccce69f48eb1b5e5d03cd6108be351f73c7e4f3ce6756ee9107e8cb85da00a",
+                  "size": 64320
+                }
+              }
+            }
+          ]
+        },
+        "ja": {
+          "native_name": "日本語",
+          "default_font": "SrcWagon-JP",
+          "required_fonts": [],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-ja-pt/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "d2719a5accfbb0516793d670ccf5c2a38e7c2dcd699df2e0cdceba536af88684",
+                  "size": 5890578
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/ja/global-d2719a5accfb.mo",
+                  "sha256": "d2719a5accfbb0516793d670ccf5c2a38e7c2dcd699df2e0cdceba536af88684",
+                  "size": 5890578
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-JA-PT/raw/main/Localizations/latest/global.mo",
+                  "sha256": "d2719a5accfbb0516793d670ccf5c2a38e7c2dcd699df2e0cdceba536af88684",
+                  "size": 5890578
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "27.1",
+              "sub_version": "8875232.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn"
+              ],
+              "artifacts": {
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-ja-pt/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "8a84becc29a4572b5a41a1837e9c8dfe1cfc701546188dba1957e5afac8db772",
+                  "size": 76661
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/ja/ee-8a84becc29a4.zip",
+                  "sha256": "8a84becc29a4572b5a41a1837e9c8dfe1cfc701546188dba1957e5afac8db772",
+                  "size": 76661
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-JA-PT/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                  "sha256": "8a84becc29a4572b5a41a1837e9c8dfe1cfc701546188dba1957e5afac8db772",
+                  "size": 76661
+                }
+              }
+            }
+          ]
+        },
+        "ko": {
+          "native_name": "한국어",
+          "default_font": "WarWagon-KO",
+          "required_fonts": [
+            "WarWagon-KO"
+          ],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "27.1",
+              "sub_version": "8875960.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "gettext_mo",
+              "install_strategy": "mk_mkmod_pack",
+              "artifacts": {
+                "gitee": {
+                  "url": "https://gitee.com/localized-korabli/Korabli-I18n-KO-PT/raw/main/Localizations/latest/global.mo",
+                  "sha256": "4401113fdc7a38acb564b1c7f2aa5abe7ac2b8e1153b4f6c6b51586d8f987716",
+                  "size": 5573196
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/ko/global-4401113fdc7a.mo",
+                  "sha256": "4401113fdc7a38acb564b1c7f2aa5abe7ac2b8e1153b4f6c6b51586d8f987716",
+                  "size": 5573196
+                },
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-ko-pt/-/raw/main/Localizations/latest/global.mo",
+                  "sha256": "4401113fdc7a38acb564b1c7f2aa5abe7ac2b8e1153b4f6c6b51586d8f987716",
+                  "size": 5573196
+                },
+                "github": {
+                  "url": "https://github.com/LocalizedKorabli/Korabli-I18n-KO-PT/raw/main/Localizations/latest/global.mo",
+                  "sha256": "4401113fdc7a38acb564b1c7f2aa5abe7ac2b8e1153b4f6c6b51586d8f987716",
+                  "size": 5573196
+                }
+              }
+            },
+            {
+              "id": "ee",
+              "kind": "enhancement",
+              "required": false,
+              "version": "27.1",
+              "sub_version": "8875960.0",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "27.1"
+              },
+              "format": "archive_zip",
+              "install_strategy": "mk_mkmod_pack",
+              "unmatched_policy": "include_when_enabled",
+              "submodules": [
+                {
+                  "id": "ime",
+                  "group": "ime",
+                  "default": true,
+                  "patterns": [
+                    "ime_config.xml"
+                  ]
+                },
+                {
+                  "id": "mod_compat",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzzz_lk_compat_*.mo"
+                  ]
+                },
+                {
+                  "id": "game_title",
+                  "group": "text_l10n",
+                  "default": true,
+                  "patterns": [
+                    "texts/ru/LC_MESSAGES/zzz_lk_ee_zjsj.mo"
+                  ]
+                },
+                {
+                  "id": "elite_academy",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/crew_commander/elite_academy_onboarding/step_2.png"
+                  ]
+                },
+                {
+                  "id": "game_loading",
+                  "group": "image_l10n",
+                  "default": true,
+                  "patterns": [
+                    "gui/game_loading/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_unasn",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/unasn/**"
+                  ]
+                },
+                {
+                  "id": "unbound2_kts",
+                  "group": "unbound2",
+                  "default": true,
+                  "patterns": [
+                    "gui/unbound2/mods/devs/lk/kts/**"
+                  ]
+                }
+              ],
+              "available_submodules": [
+                "ime",
+                "mod_compat",
+                "game_title",
+                "elite_academy",
+                "game_loading",
+                "unbound2_unasn",
+                "unbound2_kts"
+              ],
+              "artifacts": {}
+            }
+          ]
+        }
+      }
+    }
+  }
+}

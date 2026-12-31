@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-31T09:55:46Z",
+  "fonts": {
+    "SrcWagon-MainlandCN": {
+      "version": "26.6.24",
+      "compatible_products": [
+        "mir_korabley"
+      ],
+      "format": "archive_7z",
+      "artifacts": {
+        "cloudflare": {
+          "url": "https://r2.localizedmir.org/fonts/SrcWagon-MainlandCN-1dc2cd0e0ea5.7z",
+          "sha256": "1dc2cd0e0ea5634081bc6f3f6ce65d67f4da2e8e4e5c248660bd81bb3ed34a4e",
+          "size": 9060433
+        },
+        "legacy": {
+          "url": "https://dl.localizedkorabli.org/fonts/SrcWagon-MainlandCN.7z",
+          "sha256": "1dc2cd0e0ea5634081bc6f3f6ce65d67f4da2e8e4e5c248660bd81bb3ed34a4e",
+          "size": 9060433
+        }
+      }
+    },
+    "SrcWagon-TWProvince": {
+      "version": "26.6.24",
+      "compatible_products": [
+        "mir_korabley"
+      ],
+      "format": "archive_7z",
+      "artifacts": {
+        "cloudflare": {
+          "url": "https://r2.localizedmir.org/fonts/SrcWagon-TWProvince-8476cb346617.7z",
+          "sha256": "8476cb346617612619e7866aa675e45a5c738af97de662d6b23cb407d88638d9",
+          "size": 10169684
+        },
+        "legacy": {
+          "url": "https://dl.localizedkorabli.org/fonts/SrcWagon-TWProvince.7z",
+          "sha256": "8476cb346617612619e7866aa675e45a5c738af97de662d6b23cb407d88638d9",
+          "size": 10169684
+        }
+      }
+    },
+    "SrcWagon-HKSAR": {
+      "version": "26.6.24",
+      "compatible_products": [
+        "mir_korabley"
+      ],
+      "format": "archive_7z",
+      "artifacts": {
+        "cloudflare": {
+          "url": "https://r2.localizedmir.org/fonts/SrcWagon-HKSAR-f6e0d78c88cd.7z",
+          "sha256": "f6e0d78c88cd495f2e385cce657eac30fe64fc50ad14f0e76a27700cb9e445f9",
+          "size": 10224711
+        },
+        "legacy": {
+          "url": "https://dl.localizedkorabli.org/fonts/SrcWagon-HKSAR.7z",
+          "sha256": "f6e0d78c88cd495f2e385cce657eac30fe64fc50ad14f0e76a27700cb9e445f9",
+          "size": 10224711
+        }
+      }
+    },
+    "SrcWagon-JP": {
+      "version": "26.6.24",
+      "compatible_products": [
+        "mir_korabley"
+      ],
+      "format": "archive_7z",
+      "artifacts": {
+        "cloudflare": {
+          "url": "https://r2.localizedmir.org/fonts/SrcWagon-JP-84222453b659.7z",
+          "sha256": "84222453b659ba3667547ab9869a2d060716937b7522b8089e989c621093cfd0",
+          "size": 10102152
+        },
+        "legacy": {
+          "url": "https://dl.localizedkorabli.org/fonts/SrcWagon-JP.7z",
+          "sha256": "84222453b659ba3667547ab9869a2d060716937b7522b8089e989c621093cfd0",
+          "size": 10102152
+        }
+      }
+    },
+    "SrcHelios-MainlandCN": {
+      "version": "26.6.24",
+      "compatible_products": [
+        "mir_korabley"
+      ],
+      "format": "archive_7z",
+      "artifacts": {
+        "cloudflare": {
+          "url": "https://r2.localizedmir.org/fonts/SrcHelios-MainlandCN-2d80b1343b77.7z",
+          "sha256": "2d80b1343b77245cf8b4b73521e77ca95d252d6f517e3888235bfdf1c1dc2618",
+          "size": 10556198
+        },
+        "legacy": {
+          "url": "https://dl.localizedkorabli.org/fonts/SrcHelios-MainlandCN.7z",
+          "sha256": "2d80b1343b77245cf8b4b73521e77ca95d252d6f517e3888235bfdf1c1dc2618",
+          "size": 10556198
+        }
+      }
+    },
+    "WarWagon-KO": {
+      "version": "26.6.24",
+      "compatible_products": [
+        "mir_korabley"
+      ],
+      "format": "archive_7z",
+      "artifacts": {
+        "cloudflare": {
+          "url": "https://r2.localizedmir.org/fonts/WarWagon-KO-ee5dec36404b.7z",
+          "sha256": "ee5dec36404baa62511c3599fb3b67b7bd449d8b6b7d3c8eec583570f77a71b0",
+          "size": 1316117
+        },
+        "legacy": {
+          "url": "https://dl.localizedkorabli.org/fonts/WarWagon-KO.7z",
+          "sha256": "ee5dec36404baa62511c3599fb3b67b7bd449d8b6b7d3c8eec583570f77a71b0",
+          "size": 1316117
+        }
+      }
+    }
+  }
+}

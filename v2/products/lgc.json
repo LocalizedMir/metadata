@@ -1,0 +1,301 @@
+{
+  "schema_version": 2,
+  "product": "lgc",
+  "generated_at": "2026-12-31T09:55:46Z",
+  "channels": {
+    "production": {
+      "languages": {
+        "zh_cn": {
+          "native_name": "简体中文",
+          "components": [
+            {
+              "id": "app",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.11.28",
+              "compat": {
+                "mode": "exact",
+                "supported_version": "26.02.00.1307"
+              },
+              "format": "archive_7z",
+              "install_strategy": "body_replace_backup",
+              "artifacts": {
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/lgc/lgc-26.11.28-9448495fe205.7z",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                },
+                "legacy": {
+                  "url": "https://dl.localizedkorabli.org/lateral/lgc/lgc_l10n.7z?v=9448495fe20524f6",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                }
+              }
+            }
+          ]
+        },
+        "zh_tw": {
+          "native_name": "繁體中文",
+          "components": [
+            {
+              "id": "app",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.11.28",
+              "compat": {
+                "mode": "exact",
+                "supported_version": "26.02.00.1307"
+              },
+              "format": "archive_7z",
+              "install_strategy": "body_replace_backup",
+              "artifacts": {
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/lgc/lgc-26.11.28-9448495fe205.7z",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                },
+                "legacy": {
+                  "url": "https://dl.localizedkorabli.org/lateral/lgc/lgc_l10n.7z?v=9448495fe20524f6",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                }
+              }
+            }
+          ]
+        },
+        "en": {
+          "native_name": "English",
+          "components": [
+            {
+              "id": "app",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.11.28",
+              "compat": {
+                "mode": "exact",
+                "supported_version": "26.02.00.1307"
+              },
+              "format": "archive_7z",
+              "install_strategy": "body_replace_backup",
+              "artifacts": {
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/lgc/lgc-26.11.28-9448495fe205.7z",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                },
+                "legacy": {
+                  "url": "https://dl.localizedkorabli.org/lateral/lgc/lgc_l10n.7z?v=9448495fe20524f6",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                }
+              }
+            }
+          ]
+        },
+        "pl": {
+          "native_name": "Polski",
+          "components": [
+            {
+              "id": "app",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.11.28",
+              "compat": {
+                "mode": "exact",
+                "supported_version": "26.02.00.1307"
+              },
+              "format": "archive_7z",
+              "install_strategy": "body_replace_backup",
+              "artifacts": {
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/lgc/lgc-26.11.28-9448495fe205.7z",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                },
+                "legacy": {
+                  "url": "https://dl.localizedkorabli.org/lateral/lgc/lgc_l10n.7z?v=9448495fe20524f6",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                }
+              }
+            }
+          ]
+        },
+        "de": {
+          "native_name": "Deutsch",
+          "components": [
+            {
+              "id": "app",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.11.28",
+              "compat": {
+                "mode": "exact",
+                "supported_version": "26.02.00.1307"
+              },
+              "format": "archive_7z",
+              "install_strategy": "body_replace_backup",
+              "artifacts": {
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/lgc/lgc-26.11.28-9448495fe205.7z",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                },
+                "legacy": {
+                  "url": "https://dl.localizedkorabli.org/lateral/lgc/lgc_l10n.7z?v=9448495fe20524f6",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                }
+              }
+            }
+          ]
+        },
+        "es": {
+          "native_name": "Español",
+          "components": [
+            {
+              "id": "app",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.11.28",
+              "compat": {
+                "mode": "exact",
+                "supported_version": "26.02.00.1307"
+              },
+              "format": "archive_7z",
+              "install_strategy": "body_replace_backup",
+              "artifacts": {
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/lgc/lgc-26.11.28-9448495fe205.7z",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                },
+                "legacy": {
+                  "url": "https://dl.localizedkorabli.org/lateral/lgc/lgc_l10n.7z?v=9448495fe20524f6",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                }
+              }
+            }
+          ]
+        },
+        "ja": {
+          "native_name": "日本語",
+          "components": [
+            {
+              "id": "app",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.11.28",
+              "compat": {
+                "mode": "exact",
+                "supported_version": "26.02.00.1307"
+              },
+              "format": "archive_7z",
+              "install_strategy": "body_replace_backup",
+              "artifacts": {
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/lgc/lgc-26.11.28-9448495fe205.7z",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                },
+                "legacy": {
+                  "url": "https://dl.localizedkorabli.org/lateral/lgc/lgc_l10n.7z?v=9448495fe20524f6",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                }
+              }
+            }
+          ]
+        },
+        "ko": {
+          "native_name": "한국어",
+          "components": [
+            {
+              "id": "app",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.11.28",
+              "compat": {
+                "mode": "exact",
+                "supported_version": "26.02.00.1307"
+              },
+              "format": "archive_7z",
+              "install_strategy": "body_replace_backup",
+              "artifacts": {
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/lgc/lgc-26.11.28-9448495fe205.7z",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                },
+                "legacy": {
+                  "url": "https://dl.localizedkorabli.org/lateral/lgc/lgc_l10n.7z?v=9448495fe20524f6",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                }
+              }
+            }
+          ]
+        },
+        "ru": {
+          "native_name": "Русский",
+          "components": [
+            {
+              "id": "app",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.11.28",
+              "compat": {
+                "mode": "exact",
+                "supported_version": "26.02.00.1307"
+              },
+              "format": "archive_7z",
+              "install_strategy": "body_replace_backup",
+              "artifacts": {
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/lgc/lgc-26.11.28-9448495fe205.7z",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                },
+                "legacy": {
+                  "url": "https://dl.localizedkorabli.org/lateral/lgc/lgc_l10n.7z?v=9448495fe20524f6",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                }
+              }
+            }
+          ]
+        },
+        "be": {
+          "native_name": "Беларуская",
+          "components": [
+            {
+              "id": "app",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.11.28",
+              "compat": {
+                "mode": "exact",
+                "supported_version": "26.02.00.1307"
+              },
+              "format": "archive_7z",
+              "install_strategy": "body_replace_backup",
+              "artifacts": {
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/lgc/lgc-26.11.28-9448495fe205.7z",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                },
+                "legacy": {
+                  "url": "https://dl.localizedkorabli.org/lateral/lgc/lgc_l10n.7z?v=9448495fe20524f6",
+                  "sha256": "9448495fe20524f6d70be46e1c78c24ab62466ce2ec1f9cf33e92786e48d7765",
+                  "size": 2752871
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
