@@ -2,10 +2,35 @@ name: Aggregate & Publish Metadata V2
 
 on:
   schedule:
+    # Once all upstream repositories have repository_dispatch hooks enabled, relax to "0 */6 * * *".
     - cron: "*/30 * * * *"
   workflow_dispatch:
+    inputs:
+      only:
+        description: "Targets to refresh (all, mir_korabley, lgc, most_korabli, fonts, app, or comma-separated)"
+        required: false
+        default: "all"
+        type: string
+      mk_lang:
+        description: "Optional Mir Korabley language filter (e.g. zh_CN)"
+        required: false
+        default: ""
+        type: string
+      mk_channel:
+        description: "Optional Mir Korabley channel filter (production or pts)"
+        required: false
+        default: ""
+        type: choice
+        options:
+          - ""
+          - production
+          - pts
   repository_dispatch:
     types: [upstream-l10n-updated]
+
+concurrency:
+  group: metadata-aggregate
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -23,13 +48,94 @@ jobs:
       - name: Install CI dependencies
         run: python -m pip install --quiet jsonschema boto3
 
-      - name: Aggregate legacy sources into V2 tree
+      - name: Prepare previous published snapshot (for incremental runs)
         run: |
-          python scripts/aggregate.py \
-            --out dist \
-            --sources sources \
-            --r2-base-url https://r2.localizedmir.org \
-            --r2-stage r2_stage
+          rm -rf prev_base
+          if git ls-remote --exit-code --heads origin published >/dev/null 2>&1; then
+            mkdir -p prev_base
+            git fetch --depth=1 origin published
+            git archive --format=tar FETCH_HEAD v2 | tar -xf - -C prev_base
+            echo "Loaded baseline snapshot from origin/published."
+          else
+            echo "No origin/published branch yet; running full aggregation."
+          fi
+
+      - name: Aggregate legacy sources into V2 tree
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          CLIENT_PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+          INPUT_ONLY: ${{ inputs.only }}
+          INPUT_MK_LANG: ${{ inputs.mk_lang }}
+          INPUT_MK_CHANNEL: ${{ inputs.mk_channel }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, subprocess, sys
+
+          event_name = os.environ.get("EVENT_NAME", "")
+          raw_payload = os.environ.get("CLIENT_PAYLOAD", "").strip()
+          try:
+              payload = json.loads(raw_payload) if raw_payload else {}
+          except json.JSONDecodeError:
+              print(f"[warn] Invalid client_payload JSON: {raw_payload!r}; ignoring.", file=sys.stderr)
+              payload = {}
+          if not isinstance(payload, dict):
+              payload = {}
+
+          cmd = [
+              sys.executable,
+              "scripts/aggregate.py",
+              "--out", "dist",
+              "--sources", "sources",
+              "--r2-base-url", "https://r2.localizedmir.org",
+              "--r2-stage", "r2_stage",
+          ]
+
+          base_v2 = pathlib.Path("prev_base/v2")
+          if base_v2.is_dir():
+              cmd.extend(["--base-v2", str(base_v2)])
+
+          targets: list[str] = []
+          mk_lang = ""
+          mk_channel = ""
+
+          if event_name == "repository_dispatch":
+              source = payload.get("source", "unknown")
+              reason = payload.get("reason", "dispatch")
+              print(f"Trigger: repository_dispatch source={source!r} reason={reason!r} payload={payload}")
+              products_val = payload.get("products")
+              product_val = payload.get("product")
+              if isinstance(products_val, list):
+                  targets = [str(item).strip() for item in products_val if str(item).strip()]
+              elif isinstance(product_val, str) and product_val.strip():
+                  targets = [product_val.strip()]
+              lang_val = payload.get("language")
+              if isinstance(lang_val, str):
+                  mk_lang = lang_val.strip()
+              ch_val = payload.get("channel")
+              if isinstance(ch_val, str) and ch_val.strip() in ("production", "pts"):
+                  mk_channel = ch_val.strip()
+          elif event_name == "workflow_dispatch":
+              raw_only = os.environ.get("INPUT_ONLY", "").strip()
+              if raw_only and raw_only.lower() != "all":
+                  targets = [raw_only]
+              mk_lang = os.environ.get("INPUT_MK_LANG", "").strip()
+              raw_ch = os.environ.get("INPUT_MK_CHANNEL", "").strip()
+              if raw_ch in ("production", "pts"):
+                  mk_channel = raw_ch
+              print(f"Trigger: workflow_dispatch only={raw_only or 'all'!r} mk_lang={mk_lang!r} mk_channel={mk_channel!r}")
+          else:
+              print(f"Trigger: {event_name or 'schedule'} (full refresh)")
+
+          for target in targets:
+              cmd.extend(["--only", target])
+          if mk_lang:
+              cmd.extend(["--mk-lang", mk_lang])
+          if mk_channel:
+              cmd.extend(["--mk-channel", mk_channel])
+
+          print("Executing:", " ".join(cmd))
+          subprocess.run(cmd, check=True)
+          PY
 
       - name: Validate product manifests against JSON Schema
         run: |

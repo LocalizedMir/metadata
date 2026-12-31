@@ -23,5 +23,13 @@ Source repository and CI pipeline generating the unified `https://meta.localized
 ## Local Dry Run
 
 ```powershell
+# Full offline dry run
 python scripts/aggregate.py --skip-remote --out dist --sources sources --r2-base-url https://r2.localizedmir.org --r2-stage r2_stage
+
+# Incremental run (reuses untouched manifests from an existing v2/ tree)
+python scripts/aggregate.py --skip-remote --base-v2 dist/v2 --only mir_korabley --mk-lang zh_CN --mk-channel production --out dist_inc --sources sources --r2-base-url https://r2.localizedmir.org --r2-stage r2_stage
 ```
+
+## Upstream Event-Driven Sync
+
+Upstream repositories can trigger incremental refreshes via GitHub `repository_dispatch` with `event_type: "upstream-l10n-updated"` and optional `client_payload` fields (`product` / `products`, `language`, `channel`, `source`, `reason`). See the local `.development/upstream-hook-integration.md` handoff note and `.development/templates/notify-localizedmir-metadata.yml` template for setup details.

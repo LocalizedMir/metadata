@@ -21,7 +21,20 @@ import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
+
+VALID_TARGETS: frozenset[str] = frozenset(
+    {
+        "lgc",
+        "most_korabli",
+        "most_tanki",
+        "mir_korabley",
+        "mir_tankov",
+        "tanks_blitz",
+        "fonts",
+        "app",
+    }
+)
 
 LEGACY_BASE = "https://localizedkorabli.org"
 LEGACY_LGC_URL = f"{LEGACY_BASE}/metadata/lgc/l10n.json"
@@ -161,6 +174,56 @@ def write_json(path: Path, payload: dict[str, Any]) -> None:
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def parse_targets(raw_values: list[str] | None) -> set[str] | None:
+    """Parse repeatable/comma-separated `--only` flags.
+
+    Returns `None` when a full rebuild should run (empty, `all`, or unknown target).
+    """
+    if not raw_values:
+        return None
+    tokens: list[str] = []
+    for raw in raw_values:
+        for item in raw.split(","):
+            name = item.strip().lower()
+            if name:
+                tokens.append(name)
+    if not tokens or "all" in tokens:
+        return None
+    unknown = sorted(set(tokens) - VALID_TARGETS)
+    if unknown:
+        print(
+            f"[warn] Unknown --only target(s) {unknown}; falling back to full rebuild.",
+            file=sys.stderr,
+        )
+        return None
+    return set(tokens)
+
+
+def copy_or_build(
+    target_name: str,
+    rel_path: str,
+    selected_targets: set[str] | None,
+    base_v2: Path | None,
+    out_v2: Path,
+    builder: Callable[[], dict[str, Any]],
+) -> str:
+    """Reuse an existing manifest from `base_v2` when untouched, otherwise rebuild it."""
+    dst = out_v2 / rel_path
+    if selected_targets is not None and target_name not in selected_targets and base_v2 is not None:
+        src = base_v2 / rel_path
+        if src.is_file():
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+            print(f"[reuse] {rel_path}")
+            return "reused"
+        print(
+            f"[warn] Missing baseline manifest {rel_path} in {base_v2}; rebuilding {target_name}.",
+            file=sys.stderr,
+        )
+    write_json(dst, builder())
+    return "built"
+
+
 def build_mk_manifest(
     mk_index_path: Path,
     generated_at: str,
@@ -169,18 +232,63 @@ def build_mk_manifest(
     r2_base_url: str,
     r2_plan: list[dict[str, Any]],
     seen_keys: set[str],
+    base_manifest_path: Path | None = None,
+    only_lang: str | None = None,
+    only_channel: str | None = None,
 ) -> dict[str, Any]:
     raw = json.loads(mk_index_path.read_text(encoding="utf-8"))
+    languages_cfg = raw.get("languages", [])
     channels: dict[str, Any] = {"production": {"languages": {}}, "pts": {"languages": {}}}
 
-    for lang in raw.get("languages", []):
+    eff_lang = (only_lang or "").strip() or None
+    eff_channel = (only_channel or "").strip().lower() or None
+
+    if eff_lang is not None or eff_channel is not None:
+        if base_manifest_path is not None and base_manifest_path.is_file():
+            try:
+                base_data = json.loads(base_manifest_path.read_text(encoding="utf-8"))
+                base_channels = base_data.get("channels", {})
+                if isinstance(base_channels, dict):
+                    for ch_name in ("production", "pts"):
+                        ch_obj = base_channels.get(ch_name)
+                        if isinstance(ch_obj, dict) and isinstance(ch_obj.get("languages"), dict):
+                            channels[ch_name] = {"languages": dict(ch_obj["languages"])}
+            except (OSError, json.JSONDecodeError) as exc:
+                print(
+                    f"[warn] Failed to read base MK manifest {base_manifest_path}: {exc}; rebuilding all MK entries.",
+                    file=sys.stderr,
+                )
+                eff_lang = None
+                eff_channel = None
+        else:
+            print(
+                "[warn] MK partial filter set without an existing base manifest; rebuilding all MK entries.",
+                file=sys.stderr,
+            )
+            eff_lang = None
+            eff_channel = None
+
+    if eff_lang is not None:
+        known_langs = {lang["id"] for lang in languages_cfg}
+        if eff_lang not in known_langs:
+            print(
+                f"[warn] Unknown --mk-lang '{eff_lang}'; rebuilding all MK languages.",
+                file=sys.stderr,
+            )
+            eff_lang = None
+
+    for lang in languages_cfg:
         lang_id = lang["id"]
+        if eff_lang is not None and lang_id != eff_lang:
+            continue
         native_name = lang["native_name"]
         default_font = lang.get("default_font")
         required_fonts = lang.get("required_fonts", [])
         routes_by_ch = lang.get("routes", {})
 
         for ch_name in ("production", "pts"):
+            if eff_channel is not None and ch_name != eff_channel:
+                continue
             ch_routes = routes_by_ch.get(ch_name, {})
             if not ch_routes:
                 continue
@@ -516,7 +624,42 @@ def main() -> int:
     parser.add_argument("--r2-base-url", default="https://r2.localizedmir.org", help="Public R2 base URL.")
     parser.add_argument("--r2-stage", default=Path("r2_stage"), type=Path, help="Staging dir for R2 uploads.")
     parser.add_argument("--skip-remote", action="store_true", help="Offline dry run without HTTP fetches.")
+    parser.add_argument(
+        "--only",
+        action="append",
+        default=None,
+        help="Target(s) to refresh (repeatable or comma-separated: lgc, most_korabli, most_tanki, mir_korabley, mir_tankov, tanks_blitz, fonts, app, or all).",
+    )
+    parser.add_argument(
+        "--base-v2",
+        default=None,
+        type=Path,
+        help="Existing published v2/ directory used to preserve untouched manifests during incremental --only runs.",
+    )
+    parser.add_argument(
+        "--mk-lang",
+        default=None,
+        help="Optional Mir Korabley language filter (e.g. zh_CN) when refreshing mir_korabley.",
+    )
+    parser.add_argument(
+        "--mk-channel",
+        choices=("production", "pts"),
+        default=None,
+        help="Optional Mir Korabley channel filter (production or pts) when refreshing mir_korabley.",
+    )
     args = parser.parse_args()
+
+    selected_targets = parse_targets(args.only)
+    base_v2: Path | None = args.base_v2 if (args.base_v2 is not None and args.base_v2.is_dir()) else None
+    if selected_targets is not None and base_v2 is None:
+        print(
+            "[warn] --only specified without an existing --base-v2 directory; falling back to full rebuild.",
+            file=sys.stderr,
+        )
+        selected_targets = None
+
+    mk_lang = args.mk_lang if (selected_targets is None or "mir_korabley" in selected_targets) else None
+    mk_channel = args.mk_channel if (selected_targets is None or "mir_korabley" in selected_targets) else None
 
     generated_at = utc_now_iso()
     v2_root = args.out / "v2"
@@ -548,18 +691,40 @@ def main() -> int:
             },
         },
     )
-    write_json(
-        v2_root / "products" / "lgc.json",
-        build_lgc_manifest(generated_at, args.skip_remote, args.r2_stage, args.r2_base_url, r2_plan, seen_keys),
+
+    built_targets: list[str] = []
+    reused_targets: list[str] = []
+
+    def run_target(name: str, rel_path: str, builder: Callable[[], dict[str, Any]]) -> None:
+        status = copy_or_build(name, rel_path, selected_targets, base_v2, v2_root, builder)
+        if status == "built":
+            built_targets.append(name)
+        else:
+            reused_targets.append(name)
+
+    run_target(
+        "lgc",
+        "products/lgc.json",
+        lambda: build_lgc_manifest(
+            generated_at, args.skip_remote, args.r2_stage, args.r2_base_url, r2_plan, seen_keys
+        ),
     )
-    write_json(
-        v2_root / "products" / "most_korabli.json",
-        build_most_manifest(generated_at, args.skip_remote, args.r2_stage, args.r2_base_url, r2_plan, seen_keys),
+    run_target(
+        "most_korabli",
+        "products/most_korabli.json",
+        lambda: build_most_manifest(
+            generated_at, args.skip_remote, args.r2_stage, args.r2_base_url, r2_plan, seen_keys
+        ),
     )
-    write_json(v2_root / "products" / "most_tanki.json", build_empty_product("most_tanki", generated_at))
-    write_json(
-        v2_root / "products" / "mir_korabley.json",
-        build_mk_manifest(
+    run_target(
+        "most_tanki",
+        "products/most_tanki.json",
+        lambda: build_empty_product("most_tanki", generated_at),
+    )
+    run_target(
+        "mir_korabley",
+        "products/mir_korabley.json",
+        lambda: build_mk_manifest(
             args.sources / "mir_korabley.json",
             generated_at,
             args.skip_remote,
@@ -567,15 +732,33 @@ def main() -> int:
             args.r2_base_url,
             r2_plan,
             seen_keys,
+            base_manifest_path=(base_v2 / "products" / "mir_korabley.json") if base_v2 is not None else None,
+            only_lang=mk_lang,
+            only_channel=mk_channel,
         ),
     )
-    write_json(v2_root / "products" / "mir_tankov.json", build_empty_product("mir_tankov", generated_at))
-    write_json(v2_root / "products" / "tanks_blitz.json", build_empty_product("tanks_blitz", generated_at))
-    write_json(
-        v2_root / "shared" / "fonts.json",
-        build_fonts_manifest(generated_at, args.skip_remote, args.r2_stage, args.r2_base_url, r2_plan, seen_keys),
+    run_target(
+        "mir_tankov",
+        "products/mir_tankov.json",
+        lambda: build_empty_product("mir_tankov", generated_at),
     )
-    write_json(v2_root / "app" / "blaze.json", build_app_blaze_manifest(args.sources, generated_at))
+    run_target(
+        "tanks_blitz",
+        "products/tanks_blitz.json",
+        lambda: build_empty_product("tanks_blitz", generated_at),
+    )
+    run_target(
+        "fonts",
+        "shared/fonts.json",
+        lambda: build_fonts_manifest(
+            generated_at, args.skip_remote, args.r2_stage, args.r2_base_url, r2_plan, seen_keys
+        ),
+    )
+    run_target(
+        "app",
+        "app/blaze.json",
+        lambda: build_app_blaze_manifest(args.sources, generated_at),
+    )
 
     headers_src = Path("public/_headers")
     if headers_src.is_file():
@@ -583,7 +766,15 @@ def main() -> int:
         shutil.copyfile(headers_src, args.out / "_headers")
 
     write_json(args.r2_stage / "r2_plan.json", {"generated_at": generated_at, "objects": r2_plan})
-    print(f"Generated Metadata V2 tree at {v2_root} ({len(r2_plan)} R2 object(s) staged)")
+    mode = "incremental" if selected_targets is not None else "full"
+    filter_note = ""
+    if mk_lang or mk_channel:
+        filter_note = f" (mk filter: lang={mk_lang or '*'}, channel={mk_channel or '*'})"
+    print(
+        f"Generated Metadata V2 tree at {v2_root} [{mode}] "
+        f"built={built_targets} reused={reused_targets}{filter_note} "
+        f"({len(r2_plan)} R2 object(s) staged)"
+    )
     return 0
 
 
