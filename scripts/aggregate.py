@@ -534,7 +534,7 @@ def main() -> int:
             "generated_at": generated_at,
             "min_client_version": "0.1.0",
             "mirrors": [
-                {"id": "cloudflare", "region": "global", "base_url": "https://localizedmir.org/v2"},
+                {"id": "cloudflare", "region": "global", "base_url": "https://meta.localizedmir.org/v2"},
             ],
             "shared_fonts": "shared/fonts.json",
             "app_manifest": "app/blaze.json",
