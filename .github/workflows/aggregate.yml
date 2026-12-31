@@ -13,6 +13,8 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
 
@@ -53,7 +55,7 @@ jobs:
         run: python scripts/sync_r2.py --plan r2_stage/r2_plan.json --bucket lm-artifacts
 
       - name: Deploy metadata JSON to Cloudflare Pages
-        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -99,9 +101,13 @@ jobs:
               if (wt / "v2").exists():
                   shutil.rmtree(wt / "v2")
               shutil.copytree("dist/v2", wt / "v2")
+              headers_file = pathlib.Path("dist/_headers")
+              if headers_file.is_file():
+                  shutil.copyfile(headers_file, wt / "_headers")
               subprocess.run(["git", "-C", str(wt), "config", "user.name", "github-actions[bot]"], check=True)
               subprocess.run(["git", "-C", str(wt), "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
-              subprocess.run(["git", "-C", str(wt), "add", "v2"], check=True)
+              add_targets = ["v2", "_headers"] if headers_file.is_file() else ["v2"]
+              subprocess.run(["git", "-C", str(wt), "add", *add_targets], check=True)
               subprocess.run(["git", "-C", str(wt), "commit", "-m", "chore(metadata): publish updated v2 manifests"], check=True)
               subprocess.run(["git", "-C", str(wt), "push", "origin", "HEAD:published"], check=True)
           PY
