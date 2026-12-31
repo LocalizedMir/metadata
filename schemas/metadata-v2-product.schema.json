@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://localizedmir.org/schemas/metadata-v2-product.schema.json",
+  "title": "LM Blaze Metadata V2 Product Manifest",
+  "type": "object",
+  "required": ["schema_version", "product", "generated_at", "channels"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 2 },
+    "product": {
+      "type": "string",
+      "enum": [
+        "lgc",
+        "most_korabli",
+        "most_tanki",
+        "mir_korabley",
+        "mir_tankov",
+        "tanks_blitz"
+      ]
+    },
+    "generated_at": { "type": "string", "minLength": 1 },
+    "channels": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/channel" }
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "channel": {
+      "type": "object",
+      "required": ["languages"],
+      "additionalProperties": false,
+      "properties": {
+        "languages": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/language" }
+        }
+      }
+    },
+    "language": {
+      "type": "object",
+      "required": ["native_name", "components"],
+      "additionalProperties": false,
+      "properties": {
+        "native_name": { "type": "string", "minLength": 1 },
+        "default_font": { "type": ["string", "null"] },
+        "required_fonts": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "components": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/component" }
+        }
+      }
+    },
+    "compat": {
+      "type": "object",
+      "required": ["mode"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["exact", "major_minor", "range", "any"]
+        },
+        "supported_version": { "type": ["string", "null"] },
+        "min_version": { "type": ["string", "null"] },
+        "max_version": { "type": ["string", "null"] }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "required": ["url", "sha256", "size"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://" },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "size": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "submodule": {
+      "type": "object",
+      "required": ["id", "group", "default", "patterns"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "group": {
+          "type": "string",
+          "enum": ["ime", "text_l10n", "image_l10n", "unbound2"]
+        },
+        "default": { "type": "boolean" },
+        "patterns": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "required",
+        "version",
+        "compat",
+        "format",
+        "install_strategy",
+        "artifacts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": {
+          "type": "string",
+          "enum": ["core_l10n", "mods_l10n", "enhancement", "font_ref"]
+        },
+        "required": { "type": "boolean" },
+        "version": { "type": "string" },
+        "sub_version": { "type": ["string", "null"] },
+        "compat": { "$ref": "#/$defs/compat" },
+        "format": {
+          "type": "string",
+          "enum": [
+            "gettext_mo",
+            "archive_7z",
+            "archive_zip",
+            "mtmod",
+            "dvpl_pack",
+            "raw_files"
+          ]
+        },
+        "install_strategy": {
+          "type": "string",
+          "enum": [
+            "mk_mkmod_pack",
+            "body_replace_backup",
+            "mt_mod_package",
+            "mt_res_mods",
+            "tb_dvpl_overlay"
+          ]
+        },
+        "unmatched_policy": {
+          "type": "string",
+          "enum": ["include_when_enabled", "exclude"]
+        },
+        "submodules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/submodule" }
+        },
+        "available_submodules": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "artifacts": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/artifact" }
+        }
+      }
+    }
+  }
+}

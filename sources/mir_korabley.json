@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "languages": [
+    {
+      "id": "zh_CN",
+      "native_name": "简体中文",
+      "default_font": "SrcWagon-MainlandCN",
+      "required_fonts": [],
+      "mods_url": null,
+      "routes": {
+        "production": {
+          "gitee": {
+            "mo": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-LESTA-L10N/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-LESTA-L10N/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-LESTA-L10N/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        },
+        "pts": {
+          "gitee": {
+            "mo": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N-PublicTest/raw/Localizations/Localizations/latest/global.mo",
+            "version": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N-PublicTest/raw/Localizations/Localizations/latest/version.info",
+            "ee": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N-PublicTest/raw/Localizations/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n-publictest/-/raw/Localizations/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n-publictest/-/raw/Localizations/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n-publictest/-/raw/Localizations/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-LESTA-L10N-PublicTest/raw/Localizations/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-LESTA-L10N-PublicTest/raw/Localizations/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-LESTA-L10N-PublicTest/raw/Localizations/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        }
+      }
+    },
+    {
+      "id": "zh_TW",
+      "native_name": "繁體中文",
+      "default_font": "SrcWagon-TWProvince",
+      "required_fonts": [],
+      "mods_url": null,
+      "routes": {
+        "production": {
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-l10n-cht/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-l10n-cht/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-l10n-cht/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-L10n-CHT/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-L10n-CHT/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-L10n-CHT/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        },
+        "pts": {
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-l10n-cht-publictest/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-l10n-cht-publictest/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-l10n-cht-publictest/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-L10n-CHT-PublicTest/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-L10n-CHT-PublicTest/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-L10n-CHT-PublicTest/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        }
+      }
+    },
+    {
+      "id": "en",
+      "native_name": "English",
+      "default_font": null,
+      "required_fonts": [],
+      "mods_url": null,
+      "routes": {
+        "production": {
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-lesta-i18n/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-lesta-i18n/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-lesta-i18n/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-LESTA-I18N/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-LESTA-I18N/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-LESTA-I18N/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        },
+        "pts": {
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-lesta-i18n-publictest/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-lesta-i18n-publictest/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-lesta-i18n-publictest/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-LESTA-I18N-PublicTest/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-LESTA-I18N-PublicTest/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-LESTA-I18N-PublicTest/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        }
+      }
+    },
+    {
+      "id": "de",
+      "native_name": "Deutsch",
+      "default_font": null,
+      "required_fonts": [],
+      "mods_url": null,
+      "routes": {
+        "production": {
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-i18n-de/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-i18n-de/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-i18n-de/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-I18n-DE/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-I18n-DE/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-I18n-DE/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        },
+        "pts": {
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-i18n-de-pt/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-i18n-de-pt/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-i18n-de-pt/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-I18n-DE-PT/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-I18n-DE-PT/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-I18n-DE-PT/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        }
+      }
+    },
+    {
+      "id": "es",
+      "native_name": "Español",
+      "default_font": null,
+      "required_fonts": [],
+      "mods_url": null,
+      "routes": {
+        "production": {
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-i18n-es/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-i18n-es/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-i18n-es/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-I18n-ES/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-I18n-ES/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-I18n-ES/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        },
+        "pts": {
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-i18n-es-pt/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-i18n-es-pt/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-i18n-es-pt/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-I18n-ES-PT/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-I18n-ES-PT/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-I18n-ES-PT/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        }
+      }
+    },
+    {
+      "id": "ja",
+      "native_name": "日本語",
+      "default_font": "SrcWagon-JP",
+      "required_fonts": [],
+      "mods_url": null,
+      "routes": {
+        "production": {
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-i18n-ja/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-i18n-ja/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-i18n-ja/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-I18n-JA/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-I18n-JA/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-I18n-JA/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        },
+        "pts": {
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-i18n-ja-pt/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-i18n-ja-pt/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-i18n-ja-pt/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-I18n-JA-PT/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-I18n-JA-PT/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-I18n-JA-PT/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        }
+      }
+    },
+    {
+      "id": "ko",
+      "native_name": "한국어",
+      "default_font": "WarWagon-KO",
+      "required_fonts": [
+        "WarWagon-KO"
+      ],
+      "mods_url": null,
+      "routes": {
+        "production": {
+          "gitee": {
+            "mo": "https://gitee.com/localized-korabli/Korabli-I18n-KO/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitee.com/localized-korabli/Korabli-I18n-KO/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitee.com/localized-korabli/Korabli-I18n-KO/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-i18n-ko/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-i18n-ko/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-i18n-ko/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-I18n-KO/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-I18n-KO/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-I18n-KO/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        },
+        "pts": {
+          "gitee": {
+            "mo": "https://gitee.com/localized-korabli/Korabli-I18n-KO-PT/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitee.com/localized-korabli/Korabli-I18n-KO-PT/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitee.com/localized-korabli/Korabli-I18n-KO-PT/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "gitlab": {
+            "mo": "https://gitlab.com/localizedkorabli/korabli-i18n-ko-pt/-/raw/main/Localizations/latest/global.mo",
+            "version": "https://gitlab.com/localizedkorabli/korabli-i18n-ko-pt/-/raw/main/Localizations/latest/version.info",
+            "ee": "https://gitlab.com/localizedkorabli/korabli-i18n-ko-pt/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          },
+          "github": {
+            "mo": "https://github.com/LocalizedKorabli/Korabli-I18n-KO-PT/raw/main/Localizations/latest/global.mo",
+            "version": "https://github.com/LocalizedKorabli/Korabli-I18n-KO-PT/raw/main/Localizations/latest/version.info",
+            "ee": "https://github.com/LocalizedKorabli/Korabli-I18n-KO-PT/raw/main/BuiltInMods/LKExperienceEnhancement.zip"
+          }
+        }
+      }
+    }
+  ]
+}

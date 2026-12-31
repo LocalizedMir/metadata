@@ -1,0 +1,107 @@
+name: Aggregate & Publish Metadata V2
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [upstream-l10n-updated]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install CI dependencies
+        run: python -m pip install --quiet jsonschema boto3
+
+      - name: Aggregate legacy sources into V2 tree
+        run: |
+          python scripts/aggregate.py \
+            --out dist \
+            --sources sources \
+            --r2-base-url https://r2.localizedmir.org \
+            --r2-stage r2_stage
+
+      - name: Validate product manifests against JSON Schema
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          from jsonschema import Draft202012Validator
+
+          schema = json.loads(pathlib.Path("schemas/metadata-v2-product.schema.json").read_text("utf-8"))
+          validator = Draft202012Validator(schema)
+          for path in sorted(pathlib.Path("dist/v2/products").glob("*.json")):
+              data = json.loads(path.read_text("utf-8"))
+              validator.validate(data)
+              print(f"OK: {path}")
+          PY
+
+      - name: Mirror immutable artifacts to Cloudflare R2 (lm-artifacts)
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python scripts/sync_r2.py --plan r2_stage/r2_plan.json --bucket lm-artifacts
+
+      - name: Deploy metadata JSON to Cloudflare Pages
+        if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=localizedmir-metadata --branch=main
+
+      - name: Update published branch when semantic content changes
+        if: ${{ github.ref == 'refs/heads/main' }}
+        run: |
+          python - <<'PY'
+          import json, pathlib, subprocess, sys, tempfile
+
+          def strip_generated_at(root: pathlib.Path) -> dict[str, object]:
+              out = {}
+              if not root.exists():
+                  return out
+              for p in sorted(root.rglob("*.json")):
+                  data = json.loads(p.read_text("utf-8"))
+                  if isinstance(data, dict):
+                      data = {k: v for k, v in data.items() if k != "generated_at"}
+                  out[str(p.relative_to(root)).replace("\\", "/")] = data
+              return out
+
+          new_snap = strip_generated_at(pathlib.Path("dist/v2"))
+          with tempfile.TemporaryDirectory() as tmp:
+              wt = pathlib.Path(tmp) / "pub"
+              res = subprocess.run(["git", "ls-remote", "--heads", "origin", "published"], capture_output=True, text=True)
+              has_pub = bool(res.stdout.strip())
+              if has_pub:
+                  subprocess.run(["git", "fetch", "origin", "published:published"], check=True)
+                  subprocess.run(["git", "worktree", "add", str(wt), "published"], check=True)
+              else:
+                  subprocess.run(["git", "worktree", "add", "--detach", str(wt)], check=True)
+                  subprocess.run(["git", "-C", str(wt), "checkout", "--orphan", "published"], check=True)
+                  subprocess.run(["git", "-C", str(wt), "rm", "-rf", "--quiet", "."], check=False)
+
+              old_snap = strip_generated_at(wt / "v2")
+              if old_snap == new_snap:
+                  print("No semantic metadata changes; skipping published branch update.")
+                  sys.exit(0)
+
+              import shutil
+              if (wt / "v2").exists():
+                  shutil.rmtree(wt / "v2")
+              shutil.copytree("dist/v2", wt / "v2")
+              subprocess.run(["git", "-C", str(wt), "config", "user.name", "github-actions[bot]"], check=True)
+              subprocess.run(["git", "-C", str(wt), "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+              subprocess.run(["git", "-C", str(wt), "add", "v2"], check=True)
+              subprocess.run(["git", "-C", str(wt), "commit", "-m", "chore(metadata): publish updated v2 manifests"], check=True)
+              subprocess.run(["git", "-C", str(wt), "push", "origin", "HEAD:published"], check=True)
+          PY
