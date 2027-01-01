@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       only:
-        description: "Targets to refresh (all, mir_korabley, lgc, most_korabli, fonts, app, or comma-separated)"
+        description: "Targets to refresh (all, mir_korabley, tanks_blitz, lgc, most_korabli, fonts, app, or comma-separated)"
         required: false
         default: "all"
         type: string

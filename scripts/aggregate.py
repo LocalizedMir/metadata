@@ -608,6 +608,132 @@ def build_app_blaze_manifest(sources_dir: Path, generated_at: str) -> dict[str, 
     return {"schema_version": 2, "generated_at": generated_at, "channels": channels}
 
 
+def build_tanks_blitz_manifest(
+    sources_path: Path,
+    generated_at: str,
+    skip_remote: bool,
+    r2_stage_dir: Path,
+    r2_base_url: str,
+    r2_plan: list[dict[str, Any]],
+    seen_keys: set[str],
+) -> dict[str, Any]:
+    languages: dict[str, Any] = {}
+    if not sources_path.is_file():
+        return build_empty_product("tanks_blitz", generated_at)
+
+    src = json.loads(sources_path.read_text(encoding="utf-8"))
+    if not skip_remote:
+        def fetch_first_json(url_map: dict[str, str]) -> dict[str, Any] | None:
+            for route, url in url_map.items():
+                try:
+                    return json.loads(fetch_bytes(url).decode("utf-8"))
+                except (urllib.error.URLError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+                    print(f"[warn] tanks_blitz metadata fetch failed ({route}): {exc}", file=sys.stderr)
+            return None
+
+        def build_component_artifacts(
+            archive_urls: dict[str, str],
+            r2_key_template: str,
+        ) -> dict[str, dict[str, Any]]:
+            artifacts: dict[str, dict[str, Any]] = {}
+            r2_staged = False
+            for route, url in archive_urls.items():
+                try:
+                    blob = fetch_bytes(url)
+                except urllib.error.URLError as exc:
+                    print(f"[warn] tanks_blitz archive fetch failed ({route}): {exc}", file=sys.stderr)
+                    continue
+                sha = sha256_hex(blob)
+                artifacts[route] = {"url": url, "sha256": sha, "size": len(blob)}
+                if not r2_staged:
+                    r2_key = r2_key_template.format(sha12=sha[:12])
+                    artifacts["cloudflare"] = stage_r2_artifact(
+                        r2_stage_dir,
+                        r2_base_url,
+                        r2_plan,
+                        seen_keys,
+                        r2_key,
+                        blob,
+                        "application/x-7z-compressed",
+                    )
+                    r2_staged = True
+            return artifacts
+
+        def make_compat(supported: str | None) -> dict[str, Any]:
+            sup = (supported or "").strip()
+            if not sup or sup == "*":
+                return {"mode": "any", "supported_version": "*" if sup == "*" else None}
+            return {"mode": "major_minor", "supported_version": sup}
+
+        for entry in src.get("languages", []):
+            lang_id = entry["id"]
+            required_fonts = set(entry.get("required_fonts", []))
+            components: list[dict[str, Any]] = []
+
+            l10n_cfg = entry.get("l10n", {})
+            l10n_meta = fetch_first_json(l10n_cfg.get("metadata_urls", {}))
+            if l10n_meta is not None:
+                l10n_ver = str(l10n_meta.get("version", ""))
+                l10n_sup = l10n_meta.get("supported_game_version")
+                l10n_artifacts = build_component_artifacts(
+                    l10n_cfg.get("archive_urls", {}),
+                    f"l10n/tanks_blitz/{lang_id}/core-{l10n_ver}-{{sha12}}.7z",
+                )
+                if l10n_artifacts:
+                    components.append(
+                        {
+                            "id": "core",
+                            "kind": "core_l10n",
+                            "required": True,
+                            "version": l10n_ver,
+                            "compat": make_compat(l10n_sup),
+                            "format": "dvpl_pack",
+                            "install_strategy": "tb_dvpl_overlay",
+                            "artifacts": l10n_artifacts,
+                        }
+                    )
+
+            for font_cfg in entry.get("fonts", []):
+                font_id = font_cfg["id"]
+                font_meta = fetch_first_json(font_cfg.get("metadata_urls", {}))
+                if font_meta is None:
+                    continue
+                font_ver = str(font_meta.get("version", ""))
+                font_sup = font_meta.get("supported_game_version")
+                font_artifacts = build_component_artifacts(
+                    font_cfg.get("archive_urls", {}),
+                    f"l10n/tanks_blitz/fonts/{font_id}-{font_ver}-{{sha12}}.7z",
+                )
+                if font_artifacts:
+                    components.append(
+                        {
+                            "id": font_id,
+                            "kind": "font_ref",
+                            "required": font_id in required_fonts,
+                            "version": font_ver,
+                            "compat": make_compat(font_sup),
+                            "format": "dvpl_pack",
+                            "install_strategy": "tb_dvpl_overlay",
+                            "artifacts": font_artifacts,
+                        }
+                    )
+
+            if components:
+                languages[lang_id] = {
+                    "native_name": entry.get("native_name", lang_id),
+                    "default_font": entry.get("default_font"),
+                    "required_fonts": list(entry.get("required_fonts", [])),
+                    "components": components,
+                }
+
+    return {
+        "schema_version": 2,
+        "product": "tanks_blitz",
+        "generated_at": generated_at,
+        "channels": {"production": {"languages": languages}} if languages else {},
+    }
+
+
 def build_empty_product(product: str, generated_at: str) -> dict[str, Any]:
     return {
         "schema_version": 2,
@@ -745,7 +871,15 @@ def main() -> int:
     run_target(
         "tanks_blitz",
         "products/tanks_blitz.json",
-        lambda: build_empty_product("tanks_blitz", generated_at),
+        lambda: build_tanks_blitz_manifest(
+            args.sources / "tanks_blitz.json",
+            generated_at,
+            args.skip_remote,
+            args.r2_stage,
+            args.r2_base_url,
+            r2_plan,
+            seen_keys,
+        ),
     )
     run_target(
         "fonts",

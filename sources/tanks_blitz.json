@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "languages": [
+    {
+      "id": "zh_CN",
+      "native_name": "简体中文",
+      "default_font": "SrcWagon-MainlandCN",
+      "required_fonts": [
+        "SrcWagon-MainlandCN"
+      ],
+      "l10n": {
+        "metadata_urls": {
+          "github": "https://raw.githubusercontent.com/LocalizedBlitz/blitz-l10n-chs/main/l10n/metadata.json",
+          "gitee": "https://gitee.com/localizedblitz/blitz-l10n-chs/raw/main/l10n/metadata.json"
+        },
+        "archive_urls": {
+          "github": "https://raw.githubusercontent.com/LocalizedBlitz/blitz-l10n-chs/main/l10n.7z",
+          "gitee": "https://gitee.com/localizedblitz/blitz-l10n-chs/raw/main/l10n.7z"
+        }
+      },
+      "fonts": [
+        {
+          "id": "SrcWagon-MainlandCN",
+          "metadata_urls": {
+            "github": "https://raw.githubusercontent.com/LocalizedBlitz/blitz-fonts/main/SrcWagon/MainlandCN/metadata.json"
+          },
+          "archive_urls": {
+            "github": "https://raw.githubusercontent.com/LocalizedBlitz/blitz-fonts/main/SrcWagon-MainlandCN.7z",
+            "r2_legacy": "https://pub-e75a159ebad9491ea3597f0b48e69823.r2.dev/blitz/fonts/SrcWagon-MainlandCN.7z"
+          }
+        }
+      ]
+    }
+  ]
+}
