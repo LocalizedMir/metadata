@@ -1,6 +1,78 @@
 {
   "schema_version": 2,
   "product": "tanks_blitz",
-  "generated_at": "2026-12-31T09:55:46Z",
-  "channels": {}
+  "generated_at": "2027-01-01T11:58:59Z",
+  "channels": {
+    "production": {
+      "languages": {
+        "zh_CN": {
+          "native_name": "简体中文",
+          "default_font": "SrcWagon-MainlandCN",
+          "required_fonts": [
+            "SrcWagon-MainlandCN"
+          ],
+          "components": [
+            {
+              "id": "core",
+              "kind": "core_l10n",
+              "required": true,
+              "version": "26.1203.1633",
+              "compat": {
+                "mode": "major_minor",
+                "supported_version": "26.12"
+              },
+              "format": "dvpl_pack",
+              "install_strategy": "tb_dvpl_overlay",
+              "artifacts": {
+                "github": {
+                  "url": "https://raw.githubusercontent.com/LocalizedBlitz/blitz-l10n-chs/main/l10n.7z",
+                  "sha256": "72e079a6a15c464bdc7da1560f5bd3a62de8c924f651367450bc7fbec816c3df",
+                  "size": 342755
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/tanks_blitz/zh_CN/core-26.1203.1633-72e079a6a15c.7z",
+                  "sha256": "72e079a6a15c464bdc7da1560f5bd3a62de8c924f651367450bc7fbec816c3df",
+                  "size": 342755
+                },
+                "gitee": {
+                  "url": "https://gitee.com/localizedblitz/blitz-l10n-chs/raw/main/l10n.7z",
+                  "sha256": "72e079a6a15c464bdc7da1560f5bd3a62de8c924f651367450bc7fbec816c3df",
+                  "size": 342755
+                }
+              }
+            },
+            {
+              "id": "SrcWagon-MainlandCN",
+              "kind": "font_ref",
+              "required": true,
+              "version": "26.1203.1650",
+              "compat": {
+                "mode": "any",
+                "supported_version": "*"
+              },
+              "format": "dvpl_pack",
+              "install_strategy": "tb_dvpl_overlay",
+              "artifacts": {
+                "github": {
+                  "url": "https://raw.githubusercontent.com/LocalizedBlitz/blitz-fonts/main/SrcWagon-MainlandCN.7z",
+                  "sha256": "bad3b57a01aed270592fd32ceca2e0853467a8a8716dd730717489fc7e9a470b",
+                  "size": 10919749
+                },
+                "cloudflare": {
+                  "url": "https://r2.localizedmir.org/l10n/tanks_blitz/fonts/SrcWagon-MainlandCN-26.1203.1650-bad3b57a01ae.7z",
+                  "sha256": "bad3b57a01aed270592fd32ceca2e0853467a8a8716dd730717489fc7e9a470b",
+                  "size": 10919749
+                },
+                "r2_legacy": {
+                  "url": "https://pub-e75a159ebad9491ea3597f0b48e69823.r2.dev/blitz/fonts/SrcWagon-MainlandCN.7z",
+                  "sha256": "bad3b57a01aed270592fd32ceca2e0853467a8a8716dd730717489fc7e9a470b",
+                  "size": 10919749
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
 }
