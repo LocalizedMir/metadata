@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "product": "mir_korabley",
-  "generated_at": "2026-12-31T09:55:46Z",
+  "generated_at": "2027-01-02T08:21:54Z",
   "channels": {
     "production": {
       "languages": {
@@ -23,18 +23,13 @@
               "format": "gettext_mo",
               "install_strategy": "mk_mkmod_pack",
               "artifacts": {
-                "gitee": {
-                  "url": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N/raw/main/Localizations/latest/global.mo",
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n/-/raw/main/Localizations/latest/global.mo",
                   "sha256": "66bd1f8039cd396fd8825340fe2a8956037d2051015e0ddcf04e7de5179c9eef",
                   "size": 5065597
                 },
                 "cloudflare": {
                   "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/zh_CN/global-66bd1f8039cd.mo",
-                  "sha256": "66bd1f8039cd396fd8825340fe2a8956037d2051015e0ddcf04e7de5179c9eef",
-                  "size": 5065597
-                },
-                "gitlab": {
-                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n/-/raw/main/Localizations/latest/global.mo",
                   "sha256": "66bd1f8039cd396fd8825340fe2a8956037d2051015e0ddcf04e7de5179c9eef",
                   "size": 5065597
                 },
@@ -126,18 +121,13 @@
                 "unbound2_kts"
               ],
               "artifacts": {
-                "gitee": {
-                  "url": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
                   "sha256": "0e8c976b0006f518597452ec0724e5e225f24efe8c923c4a128eb46d7c393b8c",
                   "size": 98941
                 },
                 "cloudflare": {
                   "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/zh_CN/ee-0e8c976b0006.zip",
-                  "sha256": "0e8c976b0006f518597452ec0724e5e225f24efe8c923c4a128eb46d7c393b8c",
-                  "size": 98941
-                },
-                "gitlab": {
-                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
                   "sha256": "0e8c976b0006f518597452ec0724e5e225f24efe8c923c4a128eb46d7c393b8c",
                   "size": 98941
                 },
@@ -936,18 +926,13 @@
                 "unbound2_unasn"
               ],
               "artifacts": {
-                "gitee": {
-                  "url": "https://gitee.com/localized-korabli/Korabli-I18n-KO/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-ko/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
                   "sha256": "a53ec8a34a909c1a1aa433c674ba2eec474beba2c0bbdba541f5bd05d5007e05",
                   "size": 68954
                 },
                 "cloudflare": {
                   "url": "https://r2.localizedmir.org/l10n/mir_korabley/production/ko/ee-a53ec8a34a90.zip",
-                  "sha256": "a53ec8a34a909c1a1aa433c674ba2eec474beba2c0bbdba541f5bd05d5007e05",
-                  "size": 68954
-                },
-                "gitlab": {
-                  "url": "https://gitlab.com/localizedkorabli/korabli-i18n-ko/-/raw/main/BuiltInMods/LKExperienceEnhancement.zip",
                   "sha256": "a53ec8a34a909c1a1aa433c674ba2eec474beba2c0bbdba541f5bd05d5007e05",
                   "size": 68954
                 },
@@ -982,18 +967,13 @@
               "format": "gettext_mo",
               "install_strategy": "mk_mkmod_pack",
               "artifacts": {
-                "gitee": {
-                  "url": "https://gitee.com/localized-korabli/Korabli-LESTA-L10N-PublicTest/raw/Localizations/Localizations/latest/global.mo",
+                "gitlab": {
+                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n-publictest/-/raw/Localizations/Localizations/latest/global.mo",
                   "sha256": "8e8460b47824c78e9cf1fb812d402657ed9889aaa717123483f8dafc629f9223",
                   "size": 5102040
                 },
                 "cloudflare": {
                   "url": "https://r2.localizedmir.org/l10n/mir_korabley/pts/zh_CN/global-8e8460b47824.mo",
-                  "sha256": "8e8460b47824c78e9cf1fb812d402657ed9889aaa717123483f8dafc629f9223",
-                  "size": 5102040
-                },
-                "gitlab": {
-                  "url": "https://gitlab.com/localizedkorabli/korabli-lesta-l10n-publictest/-/raw/Localizations/Localizations/latest/global.mo",
                   "sha256": "8e8460b47824c78e9cf1fb812d402657ed9889aaa717123483f8dafc629f9223",
                   "size": 5102040
                 },
